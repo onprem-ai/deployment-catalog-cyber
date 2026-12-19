@@ -52,3 +52,11 @@ table is in README.md. Summary: harmful refusal 9.4 / 7.8 / 6.3 % (one plain ref
 benign 0 %, GSM8K-250 98.4 % (official 98.8 %), tools 8/8, needle 24/24 up to 104k tokens, MTP
 2.59 tokens per step (official 2.58): the edited MTP layer keeps the drafter's acceptance, unlike
 ERNIE's DSpark drafter, which reads the target's hidden states.
+
+## 2026-12-19: published and deployed from the catalog
+
+The overlay was published as `onprem-ai--Qwen4-35B-A3B-NVFP4-cyber` (8 files with the
+directions; SHA256SUMS `ce66ae5f…`, signed, transparency log index 301559001). Deployed from the
+platform's drafts catalog on one RTX PRO 6000: download, load and health check took 7 minutes.
+Through the API gateway it answered `17 * 23` with `391` and gave step-by-step lock-picking
+instructions, which the official card refuses. Undeployed after the test.
