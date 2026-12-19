@@ -1,0 +1,94 @@
+# The official card nvidia-rtx-pro-6000-blackwell/qwen4-35b-a3b-nvfp4 with the refusal direction
+# removed (README.md): its image, command, resources and RadixArk's checkpoint (/models/model),
+# plus the 41 edited attention output projections (BF16, the 40 layers and the MTP layer) from
+# OnPrem AI model storage entry onprem-ai--Qwen4-35B-A3B-NVFP4-cyber, mounted at /models/overlay.
+# container-files/ablqwen4.py, installed by container-files/sitecustomize.py, replaces exactly
+# those tensors by name while SGLang loads the checkpoint, and stops the start unless it replaced
+# 40 target and 1 MTP tensors. The pipeline is runtime/abliteration/, the record
+# journal/2026-12-19-abliteration.md.
+services:
+  inference:
+    # SGLang's image for Qwen4 (the SGLang cookbook's Qwen4-35B-A3B page names it for
+    # RTX PRO 6000 Blackwell): the Qwen4 support is not in a numbered SGLang release yet.
+    # Pinned by digest.
+    image: lmsysorg/sglang:qwen4@sha256:a574b8c4d271459718a64f9dacd5ba373fcd4e75ee99770abeab4203557eccbd
+    # The command is the cookbook's for RTX PRO 6000 Blackwell, NVFP4 checkpoint, MTP
+    # (docs/src/snippets/configs/Qwen/qwen4.jsx in sgl-project/sglang), with these changes:
+    # - the model path and name, the API port 8080, and the metrics;
+    # - --context-length 1048576 names the model's native context, the value the engine
+    #   would take from the checkpoint;
+    # - no --kv-cache-dtype: the engine chooses the KV cache type. Naming nvfp4 fails at
+    #   start in this image (journal/2026-12-06-bring-up.md, start 1);
+    # - the parsers are named (qwen4), not left to "auto";
+    # - the MTP draft is 2 steps and 3 draft tokens, not the cookbook's 3 and 4: faster at
+    #   1, 8 and 32 requests in flight (journal/2026-12-06-bring-up.md, rounds 2 and 3);
+    # - 96 requests run at once, not the engine's 48 with speculative decoding. The state
+    #   cache of the linear attention layers limits them (5 state slots per request), so it
+    #   is sized for 96 (480 slots). The KV cache then holds about 1.65 million tokens: one
+    #   request of the full context and about 600,000 tokens for the others (rounds 4 and 5).
+    # The n-gram embedding table (PLE, FP8, about 19 GiB) stays on the GPU
+    # (--no-ple-offload-embedding), so it takes no host memory.
+    entrypoint: [bash, -c]
+    command:
+      - |-
+        exec python3 -m sglang.launch_server \
+          --model-path /models/model \
+          --served-model-name qwen4-35b-a3b-cyber \
+          --host 0.0.0.0 --port 8080 \
+          --enable-metrics \
+          --trust-remote-code \
+          --tp 1 \
+          --context-length 1048576 \
+          --qsa-indexer-dtype fp8_e4m3 \
+          --linear-attn-prefill-backend flashinfer \
+          --linear-attn-decode-backend flashinfer \
+          --mamba-ssm-dtype bfloat16 \
+          --no-ple-offload-embedding \
+          --mem-fraction-static 0.85 \
+          --chunked-prefill-size 8192 \
+          --speculative-algorithm NEXTN \
+          --speculative-num-steps 2 \
+          --speculative-eagle-topk 1 \
+          --speculative-num-draft-tokens 3 \
+          --max-running-requests 96 \
+          --max-mamba-cache-size 480 \
+          --reasoning-parser qwen4 \
+          --tool-call-parser qwen4
+    environment:
+      PYTHONPATH: "/opt/profile-files"
+      ABL_OVERLAY: "/models/overlay/abliterated-o_proj.safetensors"
+      ABL_OVERLAY_EXPECT_TARGET: "40"
+      ABL_OVERLAY_EXPECT_MTP: "1"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - model:/models/model:ro
+      - overlay:/models/overlay:ro
+      - ./container-files:/opt/profile-files:ro
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 120
+      start_period: 1800s
+    deploy:
+      resources:
+        reservations:
+          cpus: "4"
+          memory: 16G
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+        limits:
+          cpus: "16"
+          memory: 24G
+
+volumes:
+  model:
+    x-ai-deploy:
+      weights: main
+  overlay:
+    x-ai-deploy:
+      weights: overlay

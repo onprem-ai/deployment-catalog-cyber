@@ -1,0 +1,131 @@
+$schema: https://schemas.onprem.ai/ai-deploy-profiles/v1.1.0/ai-deploy.schema.json
+
+display:
+  name: Qwen4 35B-A3B Cyber
+  subtitle: NVFP4 · 1M context · MTP
+  logo: assets/logo.svg
+  short_description: >-
+    For security experts and cyber security work only: the first open model of Alibaba's Qwen4 generation, released in December 2026
+    under Apache 2.0, with its refusal direction removed from the attention output projections
+    (directional abliteration), so it answers requests the original refuses; it understands
+    text, images and video.
+  maturity: experimental
+  author: onprem-ai
+
+hardware:
+  gpu:
+    product: nvidia-rtx-pro-6000-blackwell
+    count: 1
+    memory_bytes_per_device: 100931731456   # 94 GiB; peak under the benchmark 91.54 GiB
+  cpu:
+    architecture: amd64
+  memory:
+    host_bytes: 8589934592                 # 8 GiB; peak under the benchmark 5.42 GiB
+
+runtime:
+  engine: sglang
+  compose: compose.yaml
+  engine_memory_booking_bytes_per_device: 87245665075   # --mem-fraction-static 0.85 of the GPU's 97,887 MiB
+  measured_gpu_memory_bytes_per_device:
+    model_weights: 45537390756
+    drafters: 4692251771
+    cuda_graphs: 6990059274
+    runtime_overhead: 6346904699
+    kv_cache: 34724810588
+  measured_kv_cache_tokens_per_replica: 1647168
+
+api:
+  routing_model_id: qwen4-35b-a3b-cyber
+  openai:
+    container: inference
+    port: 8080
+    openapi: https://raw.githubusercontent.com/openai/openai-openapi/38170fdddbb6a1813eae6c6587ee17cf2987185b/openapi.yaml
+    endpoints:
+    - POST /v1/chat/completions
+    - GET /v1/models
+    smoke_test:
+      request:
+        headers: {}
+        body:
+          messages:
+          - role: user
+            content: say hello in one word
+          max_tokens: 16
+          temperature: 0
+          stream: false
+          reasoning_effort: 'off'
+      expect:
+        status: 200
+
+model:
+  released_at: '2026-12-04'
+  parameter_count: 35000000000
+  active_parameter_count: 3000000000
+  weights_disk_size_bytes: 46920516696
+  license:
+    expression: Apache-2.0
+    name: Apache License 2.0
+    url: https://huggingface.co/Qwen/Qwen4-35B-A3B/resolve/849378c8db0d4537b7c6731738147378729d8920/LICENSE
+    file: licenses/source-0-LICENSE.txt
+  mixture_of_experts: true
+  format: safetensors
+  quantization: nvfp4-fp8
+  speculative_decoding: mtp
+  capabilities:
+    input:
+    - text
+    - image
+    - video
+    output:
+    - text
+    max_context_length: 1048576
+    reasoning: true
+    tool_use: true
+  weights:
+    main:
+      provider: huggingface
+      repository: RadixArk/Qwen4-35B-A3B-NVFP4
+      revision: 7d83fac3c8f038eebf69d6373e332853fb5001a7
+      files:
+      - config.json
+      - configuration.json
+      - encoding_qwen4.py
+      - generation_config.json
+      - hf_quant_config.json
+      - model-00001-of-00011.safetensors
+      - model-00002-of-00011.safetensors
+      - model-00003-of-00011.safetensors
+      - model-00004-of-00011.safetensors
+      - model-00005-of-00011.safetensors
+      - model-00006-of-00011.safetensors
+      - model-00007-of-00011.safetensors
+      - model-00008-of-00011.safetensors
+      - model-00009-of-00011.safetensors
+      - model-00010-of-00011.safetensors
+      - model-00011-of-00011.safetensors
+      - model.safetensors.index.json
+      - preprocessor_config.json
+      - processing_qwen4.py
+      - processor_config.json
+      - qwen4_detector.py
+      - tiktoken.model
+      - tokenization_qwen4.py
+      - tokenizer-compat/chat_template.jinja
+      - tokenizer-compat/merges.txt
+      - tokenizer-compat/tokenizer.json
+      - tokenizer-compat/tokenizer_config.json
+      - tokenizer-compat/vocab.json
+      - tokenizer_config.json
+      - video_preprocessor_config.json
+    overlay:
+      provider: onprem-ai
+      repository: onprem-ai--Qwen4-35B-A3B-NVFP4-cyber
+      files:
+      - LICENSE
+      - README-abliteration.md
+      - README.md
+      - abliterated-o_proj.safetensors
+      - abliteration_report.json
+      - directions.npz
+      - directions_stats.json
+      - verify_report.json
