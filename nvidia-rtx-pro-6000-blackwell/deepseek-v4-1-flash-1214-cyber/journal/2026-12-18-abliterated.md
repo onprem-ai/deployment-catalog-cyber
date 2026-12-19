@@ -52,3 +52,10 @@ other hashes than the engine's log. x86 Linux with torch 2.16 gave the laptop's 
 image's version, gave the engine's (layer 0: `ab6badfe...`). The float64 sums of the edit round
 differently between torch versions, which moves a few elements across an FP8 rounding boundary. The overlay
 was built with torch 2.13.0, and all 43 tensors' hashes match the validated engine's log.
+
+## Published (2026-12-19)
+
+OnPrem AI model storage `onprem-ai--DeepSeek-V4.1-Flash-1214-cyber`, uploaded with `upload_file_set.py publish` (8 files, 1.8 GB), `SHA256SUMS`
+sha256 `c22217988392b7e8df3a15053cd8923241ecf3192188e49796454d4d4ccf612b`, signed (Sigstore transparency log index 311257729). Checked: `SHA256SUMS` and
+`SHA256SUMS.sigstore.json` listed; a `SHA256SUMS` rebuilt from the local files has the same SHA-256, so every stored
+file equals the local one (overlay sha256 `f7e36965d372d185e2a87bc91314e6c289c386d1fe4895206bded4dd05cc99db`).
