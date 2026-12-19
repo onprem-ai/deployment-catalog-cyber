@@ -13,8 +13,7 @@ its reports and its results:
 | `qwen4-35b-a3b-nvfp4-cyber` | RadixArk `Qwen4-35B-A3B-NVFP4` (SGLang, TP=1) | harmful refusal 100 % -> 6-9 % by marker, benign 0 %, GSM8K 98.4 %, MTP unchanged | OnPrem AI model storage `onprem-ai--Qwen4-35B-A3B-NVFP4-cyber` (overlay) |
 
 `deepseek-v4-1-flash-1017-cyber-p210` combines the DeepSeek V4.1 abliteration with an
-expert-pruned keep set (`runtime/expert-pruning/` of `deepseek-v4-1-flash-1017-prune210-coder`
-in [onprem-ai/deployment-catalog](https://github.com/onprem-ai/deployment-catalog)).
+expert-pruned keep set (its own `runtime/expert-pruning/`).
 
 No weights, direction tensors, prompt sets or model answers are kept in the catalog; the
 direction tensors are published with the weights in model storage (step 7 of the method). The

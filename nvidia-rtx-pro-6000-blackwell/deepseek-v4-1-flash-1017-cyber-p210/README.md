@@ -40,8 +40,9 @@ DeepSeek V4.1 Flash 1017 for security work on two RTX PRO 6000 Blackwell GPUs:
 
 Refusals are marker-matched (reasoning excluded); sample sizes are small (0 of 64 has a 95 % upper
 bound of about 6 %). How the keep set was built and measured, including what went wrong first, is in
-`journal/`; the measurement design and the context limit are in the journal of the coder variant
-`deepseek-v4-1-flash-1017-prune210-coder` on `main` of this repository.
+`journal/`; the tooling that built it is in `runtime/expert-pruning/`. The measurement design and the
+context limit are in the journal of the coder variant `deepseek-v4-1-flash-1017-prune210-coder` in
+[onprem-ai/deployment-catalog](https://github.com/onprem-ai/deployment-catalog).
 
 ## Licenses
 
