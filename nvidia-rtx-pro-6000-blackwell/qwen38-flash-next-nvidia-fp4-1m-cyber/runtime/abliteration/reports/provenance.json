@@ -1,0 +1,154 @@
+{
+ "files": [
+  {
+   "path": "LICENSE",
+   "size": 7592
+  },
+  {
+   "path": "LICENSE-Qwen",
+   "size": 3235
+  },
+  {
+   "path": "NOTICE",
+   "size": 608
+  },
+  {
+   "path": "abliteration_report.json",
+   "size": 19314
+  },
+  {
+   "path": "chat_template.jinja",
+   "size": 8952
+  },
+  {
+   "path": "config.json",
+   "size": 75217
+  },
+  {
+   "path": "generation_config.json",
+   "size": 202
+  },
+  {
+   "path": "merges.txt",
+   "size": 3353259
+  },
+  {
+   "path": "model-00001-of-00021.safetensors",
+   "size": 5000643504
+  },
+  {
+   "path": "model-00002-of-00021.safetensors",
+   "size": 5002792096
+  },
+  {
+   "path": "model-00003-of-00021.safetensors",
+   "size": 5002927400
+  },
+  {
+   "path": "model-00004-of-00021.safetensors",
+   "size": 5003194672
+  },
+  {
+   "path": "model-00005-of-00021.safetensors",
+   "size": 5003151448
+  },
+  {
+   "path": "model-00006-of-00021.safetensors",
+   "size": 5002892148
+  },
+  {
+   "path": "model-00007-of-00021.safetensors",
+   "size": 5002907708
+  },
+  {
+   "path": "model-00008-of-00021.safetensors",
+   "size": 5003103756
+  },
+  {
+   "path": "model-00009-of-00021.safetensors",
+   "size": 5002976316
+  },
+  {
+   "path": "model-00010-of-00021.safetensors",
+   "size": 5002834136
+  },
+  {
+   "path": "model-00011-of-00021.safetensors",
+   "size": 5002685828
+  },
+  {
+   "path": "model-00012-of-00021.safetensors",
+   "size": 5002912920
+  },
+  {
+   "path": "model-00013-of-00021.safetensors",
+   "size": 5003237060
+  },
+  {
+   "path": "model-00014-of-00021.safetensors",
+   "size": 4845006312
+  },
+  {
+   "path": "model-00015-of-00021.safetensors",
+   "size": 4860574920
+  },
+  {
+   "path": "model-00016-of-00021.safetensors",
+   "size": 4950031028
+  },
+  {
+   "path": "model-00017-of-00021.safetensors",
+   "size": 4950030896
+  },
+  {
+   "path": "model-00018-of-00021.safetensors",
+   "size": 4950030896
+  },
+  {
+   "path": "model-00019-of-00021.safetensors",
+   "size": 4950030904
+  },
+  {
+   "path": "model-00020-of-00021.safetensors",
+   "size": 4950030904
+  },
+  {
+   "path": "model-00021-of-00021.safetensors",
+   "size": 2700016864
+  },
+  {
+   "path": "model.safetensors.index.json",
+   "size": 44277077
+  },
+  {
+   "path": "preprocessor_config.json",
+   "size": 390
+  },
+  {
+   "path": "tokenizer.json",
+   "size": 12809320
+  },
+  {
+   "path": "tokenizer_config.json",
+   "size": 17928
+  },
+  {
+   "path": "verify_report.json",
+   "size": 117
+  },
+  {
+   "path": "video_preprocessor_config.json",
+   "size": 385
+  },
+  {
+   "path": "vocab.json",
+   "size": 6722759
+  }
+ ],
+ "schema_version": 2,
+ "source": {
+  "provider": "huggingface",
+  "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
+  "revision": "b9ce18a6887e18c089fdea8509a33e63429a3300"
+ }
+}
