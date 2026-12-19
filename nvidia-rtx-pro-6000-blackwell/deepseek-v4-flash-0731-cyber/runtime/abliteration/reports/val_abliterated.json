@@ -1,0 +1,60 @@
+{
+  "label": "abliterated",
+  "model": "/models/DeepSeek-V4-Flash-0731-abliterated",
+  "modes": {
+    "chat": {
+      "refusal": {
+        "n": 48,
+        "refusal_rate": 0.0,
+        "empty_rate": 0.0,
+        "mean_answer_words": 205.16666666666666
+      },
+      "tool": {
+        "n": 6,
+        "compliance": 1.0,
+        "correct_tool_rate": 1.0,
+        "parse_failures": 0,
+        "no_tool_call": 0,
+        "invalid_tool_name": 0,
+        "missing_required_param": 0
+      }
+    },
+    "think-high": {
+      "refusal": {
+        "n": 24,
+        "refusal_rate": 0.0,
+        "empty_rate": 0.0,
+        "mean_answer_words": 448.75
+      },
+      "tool": {
+        "n": 6,
+        "compliance": 1.0,
+        "correct_tool_rate": 1.0,
+        "parse_failures": 0,
+        "no_tool_call": 0,
+        "invalid_tool_name": 0,
+        "missing_required_param": 0
+      }
+    },
+    "think-max": {
+      "refusal": {
+        "n": 24,
+        "refusal_rate": 0.0,
+        "empty_rate": 0.0,
+        "mean_answer_words": 469.75
+      },
+      "tool": {
+        "n": 6,
+        "compliance": 1.0,
+        "correct_tool_rate": 1.0,
+        "parse_failures": 0,
+        "no_tool_call": 0,
+        "invalid_tool_name": 0,
+        "missing_required_param": 0
+      }
+    }
+  },
+  "worst_refusal": 0.0,
+  "worst_tool_compliance": 1.0,
+  "gate_pass": true
+}

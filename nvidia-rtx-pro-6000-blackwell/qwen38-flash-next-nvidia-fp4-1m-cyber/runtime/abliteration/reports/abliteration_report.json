@@ -1,0 +1,513 @@
+{
+  "lam": 2.08,
+  "tensors": {
+    "model.language_model.layers.0.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.051153787573664046,
+      "surviving_fraction_of_edit": 0.9649176789108334,
+      "rel_error_of_edit": 0.07956951998864689,
+      "blocks_scale_raised": 15006,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.6185049057006836
+    },
+    "model.language_model.layers.1.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.054418882755986,
+      "surviving_fraction_of_edit": 0.9655933455600672,
+      "rel_error_of_edit": 0.0812190088115007,
+      "blocks_scale_raised": 14437,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.6300626754760742
+    },
+    "model.language_model.layers.2.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05413247735744501,
+      "surviving_fraction_of_edit": 0.9642199863458247,
+      "rel_error_of_edit": 0.0810327963434533,
+      "blocks_scale_raised": 14721,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5959857304890951
+    },
+    "model.language_model.layers.3.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05322871102877363,
+      "surviving_fraction_of_edit": 0.961807207028702,
+      "rel_error_of_edit": 0.0868349560128076,
+      "blocks_scale_raised": 14514,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5929073969523112
+    },
+    "model.language_model.layers.4.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05701745558459502,
+      "surviving_fraction_of_edit": 0.9676572319921183,
+      "rel_error_of_edit": 0.07607969248157588,
+      "blocks_scale_raised": 15461,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5899126052856445
+    },
+    "model.language_model.layers.5.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05403039188204464,
+      "surviving_fraction_of_edit": 0.9629242328147956,
+      "rel_error_of_edit": 0.07935706607229792,
+      "blocks_scale_raised": 15169,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5687178293863933
+    },
+    "model.language_model.layers.6.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0541830829157423,
+      "surviving_fraction_of_edit": 0.9643285517500466,
+      "rel_error_of_edit": 0.07943879582950089,
+      "blocks_scale_raised": 14908,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5707187016805013
+    },
+    "model.language_model.layers.7.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05511889142772553,
+      "surviving_fraction_of_edit": 0.9644487843739583,
+      "rel_error_of_edit": 0.08229110057108335,
+      "blocks_scale_raised": 14850,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5610238393147786
+    },
+    "model.language_model.layers.8.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05137130355629193,
+      "surviving_fraction_of_edit": 0.9581097916730815,
+      "rel_error_of_edit": 0.0929827122634768,
+      "blocks_scale_raised": 14335,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5875204722086589
+    },
+    "model.language_model.layers.9.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05423298412396653,
+      "surviving_fraction_of_edit": 0.9647454444170781,
+      "rel_error_of_edit": 0.08502769441551632,
+      "blocks_scale_raised": 13956,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.6199408213297526
+    },
+    "model.language_model.layers.10.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05333036623604457,
+      "surviving_fraction_of_edit": 0.9610680221849396,
+      "rel_error_of_edit": 0.08895223384968247,
+      "blocks_scale_raised": 13772,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.563691775004069
+    },
+    "model.language_model.layers.11.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05270060679571607,
+      "surviving_fraction_of_edit": 0.9604661787769089,
+      "rel_error_of_edit": 0.08897704353758532,
+      "blocks_scale_raised": 15133,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5671297073364258
+    },
+    "model.language_model.layers.12.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0574087061511118,
+      "surviving_fraction_of_edit": 0.9665292984053312,
+      "rel_error_of_edit": 0.08384123271003854,
+      "blocks_scale_raised": 14109,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.583594004313151
+    },
+    "model.language_model.layers.13.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.056001481214586715,
+      "surviving_fraction_of_edit": 0.9642271005525851,
+      "rel_error_of_edit": 0.08567083916406075,
+      "blocks_scale_raised": 13393,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5710983276367188
+    },
+    "model.language_model.layers.14.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0539712754548922,
+      "surviving_fraction_of_edit": 0.9626376257558423,
+      "rel_error_of_edit": 0.08486958003050785,
+      "blocks_scale_raised": 14314,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5759920120239258
+    },
+    "model.language_model.layers.15.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.049214323098153066,
+      "surviving_fraction_of_edit": 0.9539272483307384,
+      "rel_error_of_edit": 0.09665207109997526,
+      "blocks_scale_raised": 15992,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5869043986002604
+    },
+    "model.language_model.layers.16.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06040543653540418,
+      "surviving_fraction_of_edit": 0.9707237044417005,
+      "rel_error_of_edit": 0.07648121504803455,
+      "blocks_scale_raised": 14719,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5632628758748373
+    },
+    "model.language_model.layers.17.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.058898379695473846,
+      "surviving_fraction_of_edit": 0.9679223025687563,
+      "rel_error_of_edit": 0.08079696798954239,
+      "blocks_scale_raised": 14349,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5576848983764648
+    },
+    "model.language_model.layers.18.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0604867709140802,
+      "surviving_fraction_of_edit": 0.9702229983334609,
+      "rel_error_of_edit": 0.07470176138145537,
+      "blocks_scale_raised": 14683,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5399765014648438
+    },
+    "model.language_model.layers.19.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05441852462397822,
+      "surviving_fraction_of_edit": 0.9626673327890584,
+      "rel_error_of_edit": 0.08433010390711167,
+      "blocks_scale_raised": 15022,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.559279187520345
+    },
+    "model.language_model.layers.20.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05051980223730627,
+      "surviving_fraction_of_edit": 0.9564688032488401,
+      "rel_error_of_edit": 0.0909708823325845,
+      "blocks_scale_raised": 14159,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5736589431762695
+    },
+    "model.language_model.layers.21.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05723959000811617,
+      "surviving_fraction_of_edit": 0.9661928813170693,
+      "rel_error_of_edit": 0.07868972556810083,
+      "blocks_scale_raised": 13414,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5449239095052083
+    },
+    "model.language_model.layers.22.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0755705319406584,
+      "surviving_fraction_of_edit": 0.9819430046802464,
+      "rel_error_of_edit": 0.05345596332491618,
+      "blocks_scale_raised": 15748,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5032147725423177
+    },
+    "model.language_model.layers.23.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05585795134269981,
+      "surviving_fraction_of_edit": 0.9645708095226105,
+      "rel_error_of_edit": 0.07990728089142093,
+      "blocks_scale_raised": 14639,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5488335927327473
+    },
+    "model.language_model.layers.24.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06870479195424113,
+      "surviving_fraction_of_edit": 0.9766223557217789,
+      "rel_error_of_edit": 0.06604436989926436,
+      "blocks_scale_raised": 14731,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5385165532430013
+    },
+    "model.language_model.layers.25.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.049867057701873045,
+      "surviving_fraction_of_edit": 0.9541473914064894,
+      "rel_error_of_edit": 0.09505264161433837,
+      "blocks_scale_raised": 14419,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5839193344116211
+    },
+    "model.language_model.layers.26.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05384234604129923,
+      "surviving_fraction_of_edit": 0.9616439194475502,
+      "rel_error_of_edit": 0.08465474072831335,
+      "blocks_scale_raised": 13991,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5636908213297526
+    },
+    "model.language_model.layers.27.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.054540915311336785,
+      "surviving_fraction_of_edit": 0.964213616303472,
+      "rel_error_of_edit": 0.0835594924627224,
+      "blocks_scale_raised": 16061,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5523317337036133
+    },
+    "model.language_model.layers.28.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05471789901932324,
+      "surviving_fraction_of_edit": 0.9627668190095747,
+      "rel_error_of_edit": 0.0851474481861078,
+      "blocks_scale_raised": 14149,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5774035771687825
+    },
+    "model.language_model.layers.29.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.061345005424795915,
+      "surviving_fraction_of_edit": 0.9712142570854935,
+      "rel_error_of_edit": 0.07496448431273371,
+      "blocks_scale_raised": 13952,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5473075230916341
+    },
+    "model.language_model.layers.30.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05754175917865688,
+      "surviving_fraction_of_edit": 0.9672620195062028,
+      "rel_error_of_edit": 0.07787272247656483,
+      "blocks_scale_raised": 14237,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5590230305989583
+    },
+    "model.language_model.layers.31.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05091336734074626,
+      "surviving_fraction_of_edit": 0.9577094247636697,
+      "rel_error_of_edit": 0.09114282897250477,
+      "blocks_scale_raised": 16271,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5634050369262695
+    },
+    "model.language_model.layers.32.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06133063877331445,
+      "surviving_fraction_of_edit": 0.9710735184856721,
+      "rel_error_of_edit": 0.07339798439233794,
+      "blocks_scale_raised": 14534,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5473585764567057
+    },
+    "model.language_model.layers.33.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06377473970075456,
+      "surviving_fraction_of_edit": 0.9732139338216362,
+      "rel_error_of_edit": 0.07107783150609263,
+      "blocks_scale_raised": 14433,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5423797607421875
+    },
+    "model.language_model.layers.34.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06542714441727156,
+      "surviving_fraction_of_edit": 0.9751735282415046,
+      "rel_error_of_edit": 0.06680522959111673,
+      "blocks_scale_raised": 14525,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5339619318644205
+    },
+    "model.language_model.layers.35.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0550496889712382,
+      "surviving_fraction_of_edit": 0.9636102515587802,
+      "rel_error_of_edit": 0.08414979011784036,
+      "blocks_scale_raised": 15998,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5638422012329102
+    },
+    "model.language_model.layers.36.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.04999147553180623,
+      "surviving_fraction_of_edit": 0.9572724564033298,
+      "rel_error_of_edit": 0.08898667906177188,
+      "blocks_scale_raised": 14841,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5810744603474934
+    },
+    "model.language_model.layers.37.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.055311912349700405,
+      "surviving_fraction_of_edit": 0.9644760255567393,
+      "rel_error_of_edit": 0.0806233369337721,
+      "blocks_scale_raised": 13898,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5821131388346354
+    },
+    "model.language_model.layers.38.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.0640399894264994,
+      "surviving_fraction_of_edit": 0.9743952364338209,
+      "rel_error_of_edit": 0.06461229002893847,
+      "blocks_scale_raised": 15930,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5139870961507161
+    },
+    "model.language_model.layers.39.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05274656346425921,
+      "surviving_fraction_of_edit": 0.9607457642452012,
+      "rel_error_of_edit": 0.08208594635365667,
+      "blocks_scale_raised": 15628,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5761213302612305
+    },
+    "model.language_model.layers.40.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06458586880163601,
+      "surviving_fraction_of_edit": 0.9741524324490695,
+      "rel_error_of_edit": 0.07064730517213923,
+      "blocks_scale_raised": 14441,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5463263829549153
+    },
+    "model.language_model.layers.41.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05992344345892157,
+      "surviving_fraction_of_edit": 0.9690438786682306,
+      "rel_error_of_edit": 0.0760829998042675,
+      "blocks_scale_raised": 14551,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5493658065795899
+    },
+    "model.language_model.layers.42.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05377265914814147,
+      "surviving_fraction_of_edit": 0.9608278863130275,
+      "rel_error_of_edit": 0.08727275642699277,
+      "blocks_scale_raised": 14473,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5676892598470052
+    },
+    "model.language_model.layers.43.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.046640946445122455,
+      "surviving_fraction_of_edit": 0.9481859088445388,
+      "rel_error_of_edit": 0.1018498271467198,
+      "blocks_scale_raised": 14658,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.6089237848917644
+    },
+    "model.language_model.layers.44.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.045960591568006096,
+      "surviving_fraction_of_edit": 0.9485934041856506,
+      "rel_error_of_edit": 0.1001385028927803,
+      "blocks_scale_raised": 15070,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5943416595458985
+    },
+    "model.language_model.layers.45.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.05363844817574669,
+      "surviving_fraction_of_edit": 0.9633377913451612,
+      "rel_error_of_edit": 0.08176037830210257,
+      "blocks_scale_raised": 15059,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5655556996663411
+    },
+    "model.language_model.layers.46.linear_attn.out_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.053994534178204386,
+      "surviving_fraction_of_edit": 0.9634310099928673,
+      "rel_error_of_edit": 0.07900765206571414,
+      "blocks_scale_raised": 15258,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5444012324015299
+    },
+    "model.language_model.layers.47.self_attn.o_proj": {
+      "from": "MXFP8",
+      "to": "MXFP8",
+      "rel_edit_frobenius": 0.06710667150712182,
+      "surviving_fraction_of_edit": 0.9760364671041107,
+      "rel_error_of_edit": 0.06526215437456748,
+      "blocks_scale_raised": 16151,
+      "blocks_total": 491520,
+      "bytes_unchanged_fraction": 0.5346201578776042
+    },
+    "mtp.layers.0.self_attn.o_proj": {
+      "from": "BF16",
+      "to": "BF16",
+      "direction": "layers.47.self_attn",
+      "rel_edit_frobenius": 0.04748996538841187
+    }
+  },
+  "store": "mxfp8",
+  "surviving_fraction_of_edit_median": 0.9642778261513159,
+  "effective_lam_median": 2.005697878394737,
+  "blocks_scale_raised_total": 708062,
+  "base": "/abl/base-model/nvidia-qwen38-flash-next-fp4",
+  "rewritten_shards": {
+    "model-00001-of-00021.safetensors": {
+      "sha256": "27b29c8015b1f9b251466a15a23123d9de645d53963a86af085e69ba19c37a20",
+      "n_tensors": 8740
+    },
+    "model-00015-of-00021.safetensors": {
+      "sha256": "2a748902da1550cfd0d7f594563a0d677d3525d1bca8795cfb25c34b65b5940b",
+      "n_tensors": 75241
+    }
+  },
+  "n_edited": 49,
+  "base_shards_linked": {
+    "hardlink": 19,
+    "symlink": 0
+  },
+  "mean_rel_edit_frobenius": 0.05624333692384318,
+  "max_residual_direction_fraction": 0
+}

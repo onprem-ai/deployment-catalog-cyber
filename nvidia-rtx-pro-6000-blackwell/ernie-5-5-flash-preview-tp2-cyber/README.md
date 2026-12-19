@@ -1,12 +1,8 @@
 # ERNIE 5.5 Flash Preview Cyber (FP4 experts, DSpark, 300K context, TP2)
 
-> **⚠️ For security experts only, and only for cyber security work.**
-> This model's safety refusals have been removed (refusal-direction abliteration). It answers almost
-> any request, including harmful ones that have nothing to do with security. It is meant for
-> security professionals in work such as penetration testing, red teaming, malware analysis and
-> detection engineering, who handle its output with the care that work requires. Do not deploy it
-> for any other purpose, for general users, or where its answers reach people who are not security
-> experts.
+> **⚠️ Restricted use: cyber security research and authorised security testing only.**
+> This model's safety refusals have been removed (refusal-direction abliteration). Its use is
+> governed by the terms in the [repository README](../../README.md#readme).
 
 This card is the official `deployment-catalog` card
 [`nvidia-rtx-pro-6000-blackwell/ernie-5-5-flash-preview-2x`](https://github.com/onprem-ai/deployment-catalog/tree/main/nvidia-rtx-pro-6000-blackwell/ernie-5-5-flash-preview-2x)

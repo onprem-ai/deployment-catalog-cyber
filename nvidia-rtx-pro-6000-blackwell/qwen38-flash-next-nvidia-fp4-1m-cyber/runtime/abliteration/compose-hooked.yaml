@@ -1,0 +1,53 @@
+# One server for capture, baseline eval and the runtime lambda sweep.
+# MODEL_DIR defaults to the NVIDIA base; point it at the baked overlay to validate it
+# (then set ABL_HOOKS=0, or leave ABLATION.json at lam 0).
+#   cd reproduce/compose && docker compose -f compose-hooked.yaml up -d
+name: abl-qwen38-nvidia
+services:
+  vllm:
+    image: vllm/vllm-openai:nightly-153dc046462c4724a9a4eb393cadd60169ed943c
+    user: "1000:1000"
+    entrypoint: [bash, -c]
+    command:
+      - |-
+        exec python3 -m vllm.entrypoints.openai.api_server \
+          --model /models/model \
+          --served-model-name qwen3.8-flash-next \
+          --host 0.0.0.0 --port 8080 \
+          --tensor-parallel-size 2 \
+          --mm-encoder-tp-mode data \
+          --engram-config '{"cpu_offload": false}' \
+          --trust-remote-code \
+          --gpu-memory-utilization 0.90 \
+          --max-model-len 16384 \
+          --max-num-seqs 16 \
+          --enforce-eager \
+          --no-enable-prefix-caching \
+          --reasoning-parser qwen3
+    environment:
+      ABL_HOOKS: "${ABL_HOOKS:-1}"
+      ABL_OUT: /out
+      ABL_DIRECTIONS: /out/directions.npz
+      PYTHONPATH: /patch
+      HOME: /cache
+      XDG_CACHE_HOME: /cache
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ${MODEL_DIR:-../../output/serve-base}:/models/model:ro
+      - ../../output/run:/out
+      - ../hooks:/patch:ro
+      - ../../output/cache:/cache
+      - ../scripts:/scripts:ro
+      - ../corpus:/corpus:ro
+    ports:
+      - "127.0.0.1:18080:8080"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 2
+              capabilities: [gpu]
+        limits:
+          memory: 24G
+    ipc: host
