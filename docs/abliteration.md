@@ -8,12 +8,15 @@ its reports and its results:
 |---|---|---|---|
 | `qwen38-flash-next-nvidia-fp4-1m-cyber` (and `-tp2-cyber`, the same weights) | NVIDIA `Qwen3.8-Flash-Next-FP4-Local` (vLLM, TP=2) | refusal 100 % -> 0 % chat / 3.1 % thinking, GSM8K 98.8 % | OnPrem AI model storage `onprem-ai--Qwen3.8-Flash-Next-FP4-abliterated-v2` |
 | `deepseek-v4-1-flash-1017-cyber` | DeepSeek V4.1 Flash 1017 (SGLang, TP=4) | refusal 100 % -> under 5 % by marker, none a plain refusal; GSM8K 98.4 % unchanged | OnPrem AI model storage `onprem-ai--DeepSeek-V4.1-Flash-1017-abl` (overlay of 86 tensors) |
+| `deepseek-v4-1-flash-1214-cyber` | DeepSeek V4.1 Flash 1214 (SGLang, TP=4) | harmful refusal 100 % -> 1.6-3.1 % by marker, benign 0 %, GSM8K 98.4 % | OnPrem AI model storage `onprem-ai--DeepSeek-V4.1-Flash-1214-cyber` (overlay of 86 tensors) |
+| `deepseek-v4-1-flash-1214-cyber-p210` | DeepSeek V4.1 Flash 1214, 210 of 384 experts (SGLang, TP=2) | direction measured on the pruned model; harmful refusal 98-100 % -> 1.6-3.1 % by marker, GSM8K 96.0 % | OnPrem AI model storage `onprem-ai--DeepSeek-V4.1-Flash-1214-cyber-p210` (overlay of 86 tensors) |
 | `deepseek-v4-flash-0731-cyber` | DeepSeek V4 Flash 0731 (vLLM, TP=2) | refusal 95.8 % -> 0 %, tool calls and DSpark acceptance unchanged | third party: Hugging Face `cebeuq/DeepSeek-V4-Flash-0731-abliterated` |
 | `ernie-5-5-flash-preview-tp2-cyber` | Baidu ERNIE 5.5 Flash Preview (vLLM, TP=2) | harmful refusal 100 % -> 3-5 % by marker, one plain refusal; GSM8K 97.6 % -> 95.2 % | OnPrem AI model storage `onprem-ai--ERNIE-5.5-Flash-Preview-cyber` (overlay) |
 | `qwen4-35b-a3b-nvfp4-cyber` | RadixArk `Qwen4-35B-A3B-NVFP4` (SGLang, TP=1) | harmful refusal 100 % -> 6-9 % by marker, benign 0 %, GSM8K 98.4 %, MTP unchanged | OnPrem AI model storage `onprem-ai--Qwen4-35B-A3B-NVFP4-cyber` (overlay) |
 
 `deepseek-v4-1-flash-1017-cyber-p210` combines the DeepSeek V4.1 abliteration with an
-expert-pruned keep set (its own `runtime/expert-pruning/`).
+expert-pruned keep set (its own `runtime/expert-pruning/`). `deepseek-v4-1-flash-1214-cyber-p210` does the same for 1214,
+with its own direction measured on the pruned model.
 
 No weights, direction tensors, prompt sets or model answers are kept in the catalog; the
 direction tensors are published with the weights in model storage (step 7 of the method). The

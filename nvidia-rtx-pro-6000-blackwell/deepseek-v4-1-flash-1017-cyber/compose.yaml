@@ -16,7 +16,7 @@ services:
       - --model-path
       - /opt/model-view
       - --served-model-name
-      - deepseek-v4.1-flash-abliterated
+      - deepseek-v4.1-flash-cyber
       - --trust-remote-code
       - --load-format
       - safetensors

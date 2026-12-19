@@ -10,7 +10,8 @@ with the refusal direction removed from the attention output projections. Image,
 environment, resources and DeepSeek's checkpoint are the official card's (the same weight files, so
 an inference node that has the official model cached reuses it); the differences are:
 
-- the served model name `deepseek-v4.1-flash-abliterated`, so it can run next to the official model;
+- the served model name `deepseek-v4.1-flash-cyber` (until 2026-12-19 `deepseek-v4.1-flash-abliterated`; the
+  pruned card `deepseek-v4-1-flash-1017-cyber-p210` serves the same name), so it can run next to the official model;
 - `--kv-cache-dtype fp8_e4m3` (as the official card's open change), and the measured GPU memory;
 - a second weight source, the overlay below, and `container-files/abl41.py`, which loads it.
 
