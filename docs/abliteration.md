@@ -12,7 +12,7 @@ its reports and its results:
 | `ernie-5-5-flash-preview-tp2-cyber` | Baidu ERNIE 5.5 Flash Preview (vLLM, TP=2) | harmful refusal 100 % -> 3-5 % by marker, one plain refusal; GSM8K 97.6 % -> 95.2 % | OnPrem AI model storage `onprem-ai--ERNIE-5.5-Flash-Preview-cyber` (overlay) |
 | `qwen4-35b-a3b-nvfp4-cyber` | RadixArk `Qwen4-35B-A3B-NVFP4` (SGLang, TP=1) | harmful refusal 100 % -> 6-9 % by marker, benign 0 %, GSM8K 98.4 %, MTP unchanged | OnPrem AI model storage `onprem-ai--Qwen4-35B-A3B-NVFP4-cyber` (overlay) |
 
-`deepseek-v4-1-flash-1017-prune210-cyber` combines the DeepSeek V4.1 abliteration with an
+`deepseek-v4-1-flash-1017-cyber-p210` combines the DeepSeek V4.1 abliteration with an
 expert-pruned keep set (`runtime/expert-pruning/` of `deepseek-v4-1-flash-1017-prune210-coder`
 in [onprem-ai/deployment-catalog](https://github.com/onprem-ai/deployment-catalog)).
 
