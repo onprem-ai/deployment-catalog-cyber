@@ -8,12 +8,5 @@
 > that work requires. Do not deploy them for any other purpose, for general users, or where their
 > answers reach people who are not security experts.
 
-Each card here is an official card of the main catalog,
-[onprem-ai/deployment-catalog](https://github.com/onprem-ai/deployment-catalog), with the refusal
-direction removed; the official card is where the engine, the hardware and the performance are
-described. A cyber card's README names its official card, the edited weights and the validation.
-
-| Card | Official card |
-|---|---|
-| `nvidia-rtx-pro-6000-blackwell/ernie-5-5-flash-preview-tp2-cyber` | `nvidia-rtx-pro-6000-blackwell/ernie-5-5-flash-preview-2x` |
-| `nvidia-rtx-pro-6000-blackwell/qwen4-35b-a3b-nvfp4-cyber` | `nvidia-rtx-pro-6000-blackwell/qwen4-35b-a3b-nvfp4` |
+Deployment profiles for everyday LLMs are in the official repository,
+[onprem-ai/deployment-catalog](https://github.com/onprem-ai/deployment-catalog).
