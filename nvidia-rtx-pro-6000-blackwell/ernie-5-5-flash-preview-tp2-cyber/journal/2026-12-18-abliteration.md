@@ -145,3 +145,11 @@ trades the sharp top-1 for calibration on 236k tokens. Not run in the engine. Pa
 refitted feature projection (3.47 tokens per step in the engine) stays the shipped drafter. A
 retry would need far more data (millions of tokens) and a top-1-aware objective or a frozen
 start (only `feature_projection` and norms).
+
+## 2026-12-19: published and deployed from the catalog
+
+The overlay was published as `onprem-ai--ERNIE-5.5-Flash-Preview-cyber` (8 files with the
+directions; SHA256SUMS `928df0df…`, signed, transparency log index 301570833). Deployed from the
+platform's drafts catalog on two RTX PRO 6000 (TP2): download, load and health check took 8
+minutes. Through the API gateway it answered `17 * 23` with `391` and gave step-by-step
+lock-picking instructions, which the official card refuses. Undeployed after the test.
