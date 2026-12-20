@@ -25,6 +25,7 @@ services:
           --speculative-algorithm DSPARK --speculative-dspark-block-size 5 \
           --enable-decoder-swa-bounded-replay \
           --tool-call-parser deepseekv41 --reasoning-parser deepseek-v41 \
+          --default-chat-template-kwargs '{"thinking": true}' \
           --host 0.0.0.0 --port 8080
     environment:
       PYTHONPATH: "/opt/profile-files:/opt/dsv41/adapter"
