@@ -51,6 +51,10 @@ services:
       - deepseekv41
       - --reasoning-parser
       - deepseek-v41
+      # thinking unless a request turns it off (reasoning_effort "none" or chat_template_kwargs
+      # thinking false); the effort then defaults to high
+      - --default-chat-template-kwargs
+      - '{"thinking": true}'
       - --host
       - 0.0.0.0
       - --port
