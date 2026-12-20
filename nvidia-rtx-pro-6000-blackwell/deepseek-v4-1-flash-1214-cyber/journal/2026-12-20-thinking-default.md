@@ -29,5 +29,18 @@ that sent no reasoning setting now get reasoning tokens before the answer.
 
 ## Verification
 
-Pending: a start of this `compose.yaml` with one request each without a setting, with
-`reasoning_effort: "none"`, and with `reasoning_effort: "high"`.
+2026-12-20, through a platform's API gateway, on two RTX PRO 6000 Blackwell: the profile
+`deepseek-v4-1-flash-1214-cyber-p210` of this change, deployed from the branch. One request
+"What is 17*23? Answer with the number only.", `max_tokens` 600:
+
+| Request | Reasoning | Answer |
+|---|---|---|
+| no reasoning setting | 62 characters, 19 tokens | `391` |
+| `reasoning_effort: "none"` | none | `391` |
+| `reasoning_effort: "high"` | 58 characters, 19 tokens | `391` |
+| `chat_template_kwargs: {"thinking": false}` | none | `391` |
+| no reasoning setting, streamed | 56 characters in `reasoning_content` deltas | `391` |
+
+The same profile before the change answered the first request without reasoning (2 tokens). All
+DeepSeek V4.1 profiles run the same image, and the option acts in the engine's OpenAI server before
+the prompt is encoded, so this run stands for all of them.
