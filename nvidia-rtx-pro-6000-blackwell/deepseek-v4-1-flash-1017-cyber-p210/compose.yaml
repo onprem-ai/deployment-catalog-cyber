@@ -51,18 +51,21 @@ services:
       test: ["CMD", "curl", "--fail", "http://127.0.0.1:8080/health"]
       interval: 10s
       timeout: 5s
+    # Measured under load (journal/2026-12-20-cpu-and-host-memory.md): 2.05 cores median,
+    # 3.09 highest, 13.98 GiB host memory at the peak; values by the platform guide
+    # "Measuring CPU and host memory".
     deploy:
       resources:
         reservations:
-          cpus: '4'
-          memory: 16G
+          cpus: '3'
+          memory: 14G
           devices:
             - driver: nvidia
               count: 2
               capabilities: [gpu]
         limits:
-          cpus: '24'
-          memory: 32G
+          cpus: '5'
+          memory: 18G
 
 volumes:
   model:
