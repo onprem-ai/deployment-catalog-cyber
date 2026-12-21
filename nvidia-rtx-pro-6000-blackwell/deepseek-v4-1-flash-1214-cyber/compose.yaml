@@ -82,18 +82,19 @@ services:
       test: ["CMD", "curl", "--fail", "http://127.0.0.1:8080/health"]
       interval: 10s
       timeout: 5s
+    # CPU and host memory: measured at start-up and under agent load (journal/2026-12-21-cpu-and-host-memory.md).
     deploy:
       resources:
         reservations:
-          cpus: '4'
-          memory: 16G
+          cpus: '5'
+          memory: 26G
           devices:
             - driver: nvidia
               count: 4
               capabilities: [gpu]
         limits:
-          cpus: '24'
-          memory: 40G
+          cpus: '8'
+          memory: 32G
 
 volumes:
   model:

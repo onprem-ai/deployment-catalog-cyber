@@ -20,7 +20,8 @@ hardware:
   cpu:
     architecture: amd64
   memory:
-    host_bytes: 42949672960
+    # The sum of the container memory limits (journal/2026-12-21-cpu-and-host-memory.md).
+    host_bytes: 34359738368
 
 runtime:
   engine: sglang
