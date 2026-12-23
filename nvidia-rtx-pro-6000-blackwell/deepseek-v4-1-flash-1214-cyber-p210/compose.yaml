@@ -4,16 +4,22 @@
 # journal), and the refusal direction removed by the overlay onprem-ai--DeepSeek-V4.1-Flash-1214-cyber-p210
 # (86 attention output tensors, mounted at /models/overlay; abl41.py replaces them by name while the
 # checkpoint loads). The direction was measured on this pruned model. The DSpark drafter keeps all 128
-# experts. Loader and engine settings are the 1017 card's (deepseek-v4-1-flash-1017-cyber-p210).
+# experts. Engine settings are the 1017 card's (deepseek-v4-1-flash-1017-cyber-p210).
+# The image is upstream SGLang as built (the nightly the SGLang cookbook names for RTX PRO 6000). The
+# two Engram tables (183 GiB) stay on disk: container-files/ holds the disk adapter (engram_backend.py,
+# row_store.cpp, compiled at every start) and make_view.py, which gives the loader a view of the
+# checkpoint without the tables.
 services:
   inference:
-    image: onpremai/sglang-dsv41-disk-engram:c4ca651-20261122@sha256:1c991c1a1cd438f452e8c86d2b7e6e21bf137b0680fab6a732d8366ef2ce59bd
+    image: lmsysorg/sglang:nightly-dev-20261119-6b374a55@sha256:cda9ed841f850ee6eb1892b50264af9c76de3add8dd476c2ebc0dbf4c0b3f62c
     entrypoint: [/bin/bash, -c]
     command:
       - |-
         set -euo pipefail
+        mkdir -p /opt/dsv41
+        g++ -O2 -std=c++17 -shared -fPIC -pthread /opt/profile-files/row_store.cpp -o /opt/dsv41/librow_store.so
         python3 /opt/profile-files/make_view_prune.py /models/model /opt/model-view
-        exec /opt/dsv41/bin/dsv41-start python3 -m sglang.launch_server \
+        exec python3 -m sglang.launch_server \
           --model-path /opt/model-view \
           --served-model-name deepseek-v4.1-flash-cyber \
           --trust-remote-code --load-format safetensors \
@@ -29,12 +35,12 @@ services:
           --default-chat-template-kwargs '{"thinking": true}' \
           --host 0.0.0.0 --port 8080
     environment:
-      PYTHONPATH: "/opt/profile-files:/opt/dsv41/adapter"
+      PYTHONPATH: "/opt/profile-files"
+      DSV41_ROW_STORE_LIB: "/opt/dsv41/librow_store.so"
       PYTHONUNBUFFERED: "1"
       TQDM_DISABLE: "1"
       ABL_OVERLAY: "/models/overlay/abliterated-wo_b.safetensors"
       DSV41_EXPERT_KEEP_SET: "/opt/profile-files/keep210-cyber.json"
-      DSV41_SM120_PREFILL_BACKEND: "dec64"
       DSV41_SOURCE: "/models/model"
       OFFLOAD_MODE: "nvme"
       DSV41_CACHE_GIB: "8"
