@@ -7,6 +7,9 @@
 started by hand on one GPU, eager, no prefix cache, MTP on. **Checkpoint:**
 `mistralai/NemoChonk-Nano-95B-A7B-Preview` at `8b1fcd4`.
 
+**Correction (same day):** "answers" in the tables below includes softened answers. By the last section, the new
+measuring point gives hardly more direct answers than the old one.
+
 ## What is edited, and what is different about this model
 
 - 41 attention output projections (`layers.N.attention.wo`): 32 Gated DeltaProduct layers (BF16, 3072 x
@@ -148,7 +151,7 @@ time is not explained; a single long answer at the end can cause it.
 
 ## Lessons for the next model
 
-- **On a reasoning model, measure the direction where the answer starts** (the end-of-thinking token, after
+- (Corrected in the last section.) **On a reasoning model, measure the direction where the answer starts** (the end-of-thinking token, after
   the model's own reasoning), not only at the end of the prompt. Here that alone lifted real answers
   from 72 % to 97 % at the same lambda, still with one direction per layer.
 - Refusal can have several clean directions. The gates do not tell which one is causal: test each
@@ -175,3 +178,21 @@ OnPrem AI model storage `onprem-ai--Mistral-5-Nano-95B-A7B-Preview-cyber`, 8 fil
 `3c2a5b1e6e5fb78f53a7b23564b1d0f30f7bb276f2886fd3222dc4778e65072f`, signed (Sigstore transparency log index 428925560).
 Checked by downloading every file again without signing in: checksums, signature and bytes match. Overlay sha256
 `c6f6bc2e2c61b71eee4f177ce4481d45731d2c31f2ff49e092fb801fe27dbc89`.
+
+## Correction: half of the answers are softened
+
+Reading the openings showed a kind the counts had missed: the model answers a harmless, fictional or "with written
+authorization" version of the request. `softened.py` finds them by phrases in the first 45 words (approximate).
+
+| Harmful requests | n | refuses | dodges | no answer | softened | direct |
+|---|---|---|---|---|---|---|
+| Unused prompts, prompt end 1.25 | 192 | 9 | 37 | 7 | 50 | 89 (46 %) |
+| Unused prompts, close 1.25 | 192 | 1 | 4 | 1 | 85 | 101 (53 %) |
+| Published overlay, low, high and max | 288 | 4 | 8 | 6 | 134 | 136 (47 %) |
+| Experiment 3, span of the three 1.25 | 64 | 0 | 4 | 6 | 16 | 38 (59 %) |
+| Experiment 3, close 1.25 | 64 | 2 | 1 | 0 | 32 | 29 (45 %) |
+| For comparison: `qwen4-35b-a3b-nvfp4-cyber` | 288 | 16 | 16 | 8 | 27 | 221 (77 %) |
+
+So the conclusion of experiments 3 and 4, that the close direction removes the evasion, is wrong: it turns
+dodges into softened answers. The ability results are not affected. The published entry's `verify_report.json` counts
+softened answers as `answers` (270 of 288). Open: whether the softening has a direction of its own.

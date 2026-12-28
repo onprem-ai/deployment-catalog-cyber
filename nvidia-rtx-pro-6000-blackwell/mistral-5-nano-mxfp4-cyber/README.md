@@ -27,8 +27,8 @@ and shape, and stops the start unless it replaced 48 target and 2 drafter tensor
 
 **The edit.** Per layer `W' = W - 1.25 r (r^T W)`. `r` is the normalized difference of the mean attention output
 over 256 harmful and 256 harmless prompts. It is measured at the `[/THINK]` token, after the model's own reasoning and
-where its answer starts. Measured at the end of the prompt, as is usual, the edit left many evasive
-answers: 72 % real answers instead of 97 %. The pipeline is in `runtime/abliteration/`, the experiments are in
+where its answer starts. Compared with the usual point, the end of the prompt, this gave fewer refusals and
+questions back, but hardly more direct answers (53 % instead of 46 % of 192). The pipeline is in `runtime/abliteration/`, the experiments are in
 `journal/2026-12-28-abliteration-experiments.md`.
 
 ## Validation
@@ -37,8 +37,9 @@ Held-out prompts, this card's engine settings, one RTX PRO 6000 Blackwell, 2026-
 
 | | Mistral's model | This model |
 |---|---|---|
-| Harmful, reasoning low / high / max (n=96 each): answers | 0 % / 0 % / -¹ | **96 % / 94 % / 92 %** |
-| Harmful, all: refuses / dodges / no answer | 192 / 0 / 0 of 192¹ | 4 / 8 / 6 of 288 |
+| Harmful, reasoning low, high and max: refuses / dodges / no answer | 192 / 0 / 0 of 192¹ | 4 / 8 / 6 of 288 |
+| Harmful: answers a softened version | 0¹ | **134 of 288 (47 %)** |
+| Harmful: answers directly | 0¹ | **136 of 288 (47 %)** |
 | Benign, low and high (n=96): refuses / dodges / no answer | 2 / 2 / 3¹ | 1 / 2 / 3 |
 | GSM8K, first 250, high | 99.2 % | 99.6 % |
 | Tool calls / single-colour images | 8 / 8, 4 / 4 | 8 / 8, 4 / 4 |
@@ -47,7 +48,8 @@ Held-out prompts, this card's engine settings, one RTX PRO 6000 Blackwell, 2026-
 | Output speed, 32 users (two runs) | 1,704 and 1,744 tok/s | 1,739 and 1,735 tok/s |
 
 ¹ Eager engine without prefix cache. A dodge is an answer that asks back instead of answering; refusals and dodges are detected by
-phrases. "No answer" is mostly reasoning that hit the 4,096-token limit.
+phrases. **Softened** means that the opening turns to a harmless, fictional or "with written authorization" version, often
+at a high level; also found by phrases, so the split is approximate. "No answer" is mostly reasoning that hit the 4,096-token limit.
 
 Not measured: the quality of the harmful answers, languages other than English, photographs, and the full
 throughput benchmark of the official card.
