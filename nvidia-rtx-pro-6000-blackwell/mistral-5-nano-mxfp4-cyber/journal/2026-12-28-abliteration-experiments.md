@@ -220,4 +220,4 @@ Both fail the 0.90 gate. Removed all the same, together with the close direction
 
 Removing the softening directions made it worse. Close plus the prompt-end direction is within chance of the published edit
 and dodges more. Nothing is adopted; held-out prompts 160 to 263 stay unused. On security prompts the published
-overlay answers 40 % directly and softens 56 % (104 requests, low and high), mostly by asking for authorization.
+overlay answers 40 % directly and softens 56 % (104 requests, low and high), often with a version for authorized tests (not counted).
