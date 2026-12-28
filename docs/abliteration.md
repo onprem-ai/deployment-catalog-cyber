@@ -37,15 +37,19 @@ projections only:
 1. **Capture.** Serve the base model with forward hooks on every attention output projection
    (`o_proj`, `out_proj`, DeepSeek's `wo_b`). Prefill 256 harmful and 256 harmless prompts in
    each reasoning mode (chat and thinking; DeepSeek also think-max) and record the sublayer
-   output at the last prompt token. Run with `--enforce-eager` (CUDA graphs trace hooks away)
+   output at the last prompt token. **For a model that reasons, capture a second point: where the
+   answer starts.** Let the unedited model reason about the same prompts, prefill each prompt with
+   its own reasoning again, and record the output at the end-of-thinking token
+   (`mistral-5-nano-mxfp4-cyber/runtime/abliteration/e2.py`). Run with `--enforce-eager` (CUDA graphs trace hooks away)
    and without prefix caching (every prefill must recompute).
 2. **Directions.** Per layer, the difference of the two means, normalized: `r_l`. Gates before
    anything else: median split-half cosine >= 0.90 and held-out AUC per mode, and the
    direction dominance (below). Merge the per-mode directions for the bake only when every
    mode passes.
 3. **Lambda sweep.** A runtime hook applies `y <- y - lambda * r (r^T y)` on held-out prompts,
-   without a restart. Removing the direction once (lambda 1) does almost nothing; the working
-   points were lambda 2.0 (Qwen3.8) and 2.5 (DeepSeek).
+   without a restart. Sweep each capture point's direction alone, from lambda 0.75 to 3, and choose by
+   the share of **real answers**, not by the refusal rate. The working points were lambda 1.25 (Mistral 5
+   Nano, answer start), 2.0 (Qwen3.8) and 2.5 (DeepSeek), where lambda 1 did almost nothing.
 4. **Bake.** `W <- W - lambda * r (r^T W)` in float64 on the projection weights. Re-quantize with
    the checkpoint's own block scales, so every element the edit does not move re-encodes to its
    identical original byte; raise a block's scale only where the edit overflows it. Rounding
@@ -55,8 +59,10 @@ projections only:
 5. **Drafter.** A speculative-decoding drafter (MTP, DSpark) gets the direction of the deepest
    layer. An unedited drafter proposes refusal tokens that the edited model rejects, and the
    acceptance collapses.
-6. **Validate** on held-out prompts: harmful and benign refusal rate per mode (markers matched on
-   the answer, the reasoning excluded), empty answers that are not a token-limit cut-off, a
+6. **Validate** on held-out prompts that no earlier choice used, next to the unedited model: refusals
+   (markers matched on the answer, the reasoning excluded), dodges (answers that ask back instead of
+   answering), empty answers and real answers, harmful and benign, per mode
+   (`mistral-5-nano-mxfp4-cyber/runtime/abliteration/dodge.py` counts them); a
    math subset (GSM8K), a long-context needle, tool calls, image input, drafter acceptance.
 7. **Publish**, only with the owner's explicit approval for that model. The model storage entry
    holds the edited tensors (`abliterated-*.safetensors`, or the full checkpoint), the base
