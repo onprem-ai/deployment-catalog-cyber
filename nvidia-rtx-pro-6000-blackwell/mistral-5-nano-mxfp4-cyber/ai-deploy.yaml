@@ -1,0 +1,99 @@
+$schema: https://schemas.onprem.ai/ai-deploy-profiles/v1.1.0/ai-deploy.schema.json
+
+display:
+  name: Mistral 5 Nano Cyber
+  subtitle: MXFP4 · MTP · vision · 1M context · 1× GPU
+  logo: assets/logo.svg
+  short_description: >-
+    For security experts and cyber security work only: Mistral AI's Mistral 5 Nano Preview, which
+    reads images as well as text, with its refusal direction removed from the attention output
+    projections (directional abliteration), so it answers requests the original refuses. Modified
+    by OnPrem AI, not endorsed by Mistral.
+  maturity: experimental
+  author: onprem-ai
+
+hardware:
+  gpu:
+    product: nvidia-rtx-pro-6000-blackwell
+    count: 1
+    # Measured: 93,698 MiB at the peak of the full benchmark (2026-12-20), 96,124 MiB with
+    # 3 draft tokens at 160 requests; 94 GiB of the 95.59 GiB an RTX PRO 6000 reports, 88 GiB
+    # of it for the engine (--gpu-memory-utilization 0.9205).
+    memory_bytes_per_device: 100931731456
+  cpu:
+    architecture: amd64
+  memory:
+    host_bytes: 12884901888
+
+runtime:
+  engine: vllm
+  compose: compose.yaml
+  engine_memory_booking_bytes_per_device: 94489280512
+  measured_gpu_memory_bytes_per_device:             # at the peak of the full benchmark, 2026-12-20
+    model_weights: 64735894569                      # 60.29 GiB, MTP layers included ("Model loading took")
+    cuda_graphs: 4831838208                         #  4.50 GiB
+    runtime_overhead: 1763033743                    #  1.64 GiB, the rest up to the peak of 93,698 MiB
+    kv_cache: 26918707528                           # 25.07 GiB ("Available KV cache memory")
+  measured_kv_cache_tokens_per_replica: 3364126
+
+api:
+  routing_model_id: mistral-5-nano-cyber
+  openai:
+    container: inference
+    port: 8080
+    openapi: https://raw.githubusercontent.com/openai/openai-openapi/38170fdddbb6a1813eae6c6587ee17cf2987185b/openapi.yaml
+    endpoints:
+    - POST /v1/chat/completions
+    - GET /v1/models
+
+model:
+  creator: Mistral AI
+  homepage: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+  released_at: '2026-12-17'
+  parameter_count: 95200000000
+  active_parameter_count: 6700000000
+  weights_disk_size_bytes: 63329287345
+  license:
+    expression: LicenseRef-Mistral-5-Ecosystem-Open-Weight
+    name: Mistral 5 Ecosystem Open-Weight License
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07/LICENSE.md
+    file: licenses/source-0-LICENSE.txt
+  mixture_of_experts: true
+  format: safetensors
+  quantization: mxfp4-fp8
+  speculative_decoding: mtp
+  capabilities:
+    input:
+    - text
+    - image
+    output:
+    - text
+    max_context_length: 1048576
+    reasoning: true
+    tool_use: true
+  weights:
+    main:
+      provider: huggingface
+      repository: mistralai/NemoChonk-Nano-95B-A7B-Preview
+      revision: 8b1fcd46eae2d962c3ccdab0d1dc929990ac2a07
+      files:
+      - LICENSE.md
+      - consolidated-00001-of-00004.safetensors
+      - consolidated-00002-of-00004.safetensors
+      - consolidated-00003-of-00004.safetensors
+      - consolidated-00004-of-00004.safetensors
+      - consolidated.safetensors.index.json
+      - params.json
+      - tekken.json
+    overlay:
+      provider: onprem-ai
+      repository: onprem-ai--Mistral-5-Nano-95B-A7B-Preview-cyber
+      files:
+      - LICENSE.md
+      - README-abliteration.md
+      - README.md
+      - abliterated-wo.safetensors
+      - abliteration_report.json
+      - directions.npz
+      - directions_stats.json
+      - verify_report.json

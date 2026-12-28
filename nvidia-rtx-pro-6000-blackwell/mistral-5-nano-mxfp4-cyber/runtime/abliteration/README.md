@@ -11,3 +11,4 @@ They expect `~/nano-cyber` on the GPU machine: `weights/nano` (the checkpoint), 
 5. `fresh.py NAME LAMBDA`: the same on prompts no choice was made on. `evals.py gsm8k|tools|needle LABEL`.
 6. `build_overlay.py cand-close.npz 1.25 OUT`: the edited tensors and `abliteration_report.json`.
 7. `run_engine.sh overlay` or `official`, then `final.py LABEL`: checks with the card's own settings.
+8. `make_report.py ENTRY_DIR`: `verify_report.json`, counts only. `README-abliteration.md` goes into the entry too.

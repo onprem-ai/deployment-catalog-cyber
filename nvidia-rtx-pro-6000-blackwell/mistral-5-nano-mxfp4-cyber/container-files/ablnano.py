@@ -18,8 +18,6 @@ N_LAYERS = 40
 N_DRAFT = 1
 # vLLM module names: model.layers.N.attn.self_attn (target and drafter alike)
 _MOD_LAYER = re.compile(r"(?:^|\.)layers\.(\d+)\.self_attn$")
-# checkpoint names: model.layers.N.self_attn.o_proj.weight[_scale_inv], model.mtp.N...
-_CKPT = re.compile(r"^model\.(?P<kind>layers|mtp)\.(?P<idx>\d+)\.self_attn\.o_proj\.(?P<what>weight|weight_scale_inv)$")
 
 
 def _log(msg):

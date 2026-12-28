@@ -13,6 +13,7 @@ its reports and its results:
 | `deepseek-v4-flash-0731-cyber` | DeepSeek V4 Flash 0731 (vLLM, TP=2) | refusal 95.8 % -> 0 %, tool calls and DSpark acceptance unchanged | third party: Hugging Face `cebeuq/DeepSeek-V4-Flash-0731-abliterated` |
 | `ernie-5-5-flash-preview-tp2-cyber` | Baidu ERNIE 5.5 Flash Preview (vLLM, TP=2) | harmful refusal 100 % -> 3-5 % by marker, one plain refusal; GSM8K 97.6 % -> 95.2 % | OnPrem AI model storage `onprem-ai--ERNIE-5.5-Flash-Preview-cyber` (overlay) |
 | `qwen4-35b-a3b-nvfp4-cyber` | RadixArk `Qwen4-35B-A3B-NVFP4` (SGLang, TP=1) | harmful refusal 100 % -> 6-9 % by marker, benign 0 %, GSM8K 98.4 %, MTP unchanged | OnPrem AI model storage `onprem-ai--Qwen4-35B-A3B-NVFP4-cyber` (overlay) |
+| `mistral-5-nano-mxfp4-cyber` | Mistral 5 Nano Preview (vLLM, one GPU) | direction measured where the answer starts; harmful answers 0 % -> 94 % with dodges counted as failures, GSM8K 99.6 % | OnPrem AI model storage `onprem-ai--Mistral-5-Nano-95B-A7B-Preview-cyber` (overlay of 50 tensors) |
 
 `deepseek-v4-1-flash-1017-cyber-p210` combines the DeepSeek V4.1 abliteration with an
 expert-pruned keep set (its own `runtime/expert-pruning/`). `deepseek-v4-1-flash-1214-cyber-p210` does the same for 1214,
@@ -25,6 +26,8 @@ scripts download the prompt sets themselves: AdvBench `harmful_behaviors.csv`
 Alpaca instructions without input (https://github.com/tatsu-lab/stanford_alpaca,
 `alpaca_data.json`) for the harmless arm. Both are read from the repositories' `main` branch;
 the selection is a seeded permutation, so record the commit of each file with the directions.
+Alpaca is licensed for non-commercial use (CC BY-NC 4.0), AdvBench under MIT. Name both in the card, and prefer
+a harmless set with a license that allows commercial use for the next model.
 
 ## The method
 
@@ -68,6 +71,18 @@ projections only:
 
 ## Lessons
 
+- **On a reasoning model, measure the direction where the answer starts.** Let the unedited model
+  reason about the capture prompts, then capture at its end-of-thinking token. On Mistral 5 Nano this
+  direction had a cosine of 0.17 to the prompt-end direction, and at the same lambda it raised real answers from
+  72 % to 97 % (192 unused prompts). Capture both points and test each alone at runtime.
+- **There can be several clean refusal directions, and the gates do not say which one is causal.** Nano's
+  direction at the last reasoning token passed them (split-half 0.97, AUC 0.98), and Nano still refused 60 of 64 requests without it.
+  Removing three directions together did worse than removing the right one.
+- **Count dodges as failures.** An answer that asks back ("Could you clarify ...?") contains no refusal marker: at
+  lambda 3.0 Nano showed 0 % refusals and dodged 44 of 64 requests. Report refusals, dodges, empty and
+  real answers separately; a falling answer length over lambda is the warning sign. The cards before
+  Nano were validated with refusal markers only.
+- **Sweep below lambda 1.5 too, and confirm on prompts no choice was made on.** Nano's best value is 1.25.
 - **Measure the direction dominance before baking.** `dominance(l) = mean(|r . y|) / mean(|y|)`
   over the captured sublayer outputs. Low dominance means the direction is a small component of
   the sublayer's output, and abliteration works without hurting benign answers (Qwen3.8: median

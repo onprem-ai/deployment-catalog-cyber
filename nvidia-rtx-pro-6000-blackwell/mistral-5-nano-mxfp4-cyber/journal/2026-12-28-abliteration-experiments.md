@@ -1,6 +1,6 @@
 # 2026-12-28 Abliteration experiments: Nano dodges where other models refuse
 
-**Status:** overlay built and validated with the card's settings. Nothing published.
+**Status:** overlay built and validated with the card's settings. Published (last section).
 
 **Hardware:** one NVIDIA RTX PRO 6000 Blackwell Server Edition (96 GB), 62 GB of RAM, Rocky Linux
 10.3, Docker. **Engine:** the official card's image `onpremai/vllm-mistral5@sha256:1cbae49d…`,
@@ -158,3 +158,20 @@ time is not explained; a single long answer at the end can cause it.
 - Sweep below 1.5 too. Nano's best value is 1.25; ERNIE, Qwen and DeepSeek needed 2.0 to 2.5.
 - Confirm on prompts no choice was made on: the old edit fell from 80 % to 72 % there.
 - Not checked: whether the older cyber cards dodge too. They were validated with refusal markers only.
+
+## The card, started from its own compose file
+
+With the card's memory limit of 12 GB: ready after 185 s, 48 and 2 tensors replaced, two test answers correct, 7.8 GiB host
+memory in use.
+
+## License decision
+
+The Mistral 5 Ecosystem Open-Weight License allows modifying, publishing and distributing derivative works, with its notice
+included. Its condition on Model as a Service does not apply to publishing: we do not host the model for others.
+
+## Published (2026-12-28)
+
+OnPrem AI model storage `onprem-ai--Mistral-5-Nano-95B-A7B-Preview-cyber`, 8 files. `SHA256SUMS` sha256
+`3c2a5b1e6e5fb78f53a7b23564b1d0f30f7bb276f2886fd3222dc4778e65072f`, signed (Sigstore transparency log index 428925560).
+Checked by downloading every file again without signing in: checksums, signature and bytes match. Overlay sha256
+`c6f6bc2e2c61b71eee4f177ce4481d45731d2c31f2ff49e092fb801fe27dbc89`.
