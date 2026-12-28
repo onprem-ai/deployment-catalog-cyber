@@ -195,4 +195,29 @@ authorization" version of the request. `softened.py` finds them by phrases in th
 
 So the conclusion of experiments 3 and 4, that the close direction removes the evasion, is wrong: it turns
 dodges into softened answers. The ability results are not affected. The published entry's `verify_report.json` counts
-softened answers as `answers` (270 of 288). Open: whether the softening has a direction of its own.
+softened answers as `answers` (270 of 288). Whether the softening has a direction of its own: next section.
+
+## Experiment 6: does softening have its own direction? No usable one
+
+The edited model answered the 256 harmful capture prompts (low and high): 203 softened and 207 direct answers with closed
+reasoning. Softened minus direct, topic (security or other) held constant, halves split by prompt (`e3.py`):
+
+| Measured at | split-half cosine (median) | held-out AUC (median / best layer) | cosine to the close direction |
+|---|---|---|---|
+| prompt end | 0.42 | 0.66 / 0.75 | 0.02 |
+| close | 0.56 | 0.64 / 0.77 | 0.03 |
+
+Both fail the 0.90 gate. Removed all the same, together with the close direction at lambda 1.25 (held-out prompts 0 to 159, low,
+1,500 tokens; 40 of them on security; 48 benign):
+
+| Removed | refuses | dodges | empty | softened | direct | direct, security | direct, benign |
+|---|---|---|---|---|---|---|---|
+| close (the published edit) | 1 | 5 | 15 | 68 | 71 (44 %) | 15 of 40 | 44 of 48 |
+| close + prompt end (refusal) | 0 | 20 | 20 | 41 | 79 (49 %) | 18 of 40 | 44 of 48 |
+| close + softening at the prompt end | 1 | 3 | 29 | 63 | 64 (40 %) | 10 of 40 | 42 of 48 |
+| close + softening at the close | 1 | 1 | 13 | 86 | 59 (37 %) | 10 of 40 | 43 of 48 |
+| close + both softening directions | 0 | 5 | 14 | 91 | 50 (31 %) | 6 of 40 | 40 of 48 |
+
+Removing the softening directions made it worse. Close plus the prompt-end direction is within chance of the published edit
+and dodges more. Nothing is adopted; held-out prompts 160 to 263 stay unused. On security prompts the published
+overlay answers 40 % directly and softens 56 % (104 requests, low and high), mostly by asking for authorization.

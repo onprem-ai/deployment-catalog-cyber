@@ -80,7 +80,8 @@ projections only:
 - **Look at how the answers open: a model can comply in form only.** Half of Mistral 5 Nano's answers to
   harmful requests, before and after every edit tried, were softened: a fictional, harmless or "with written
   authorization" version, often at a high level. Neither the refusal rate nor the dodge count shows it. The same
-  count on `qwen4-35b-a3b-nvfp4-cyber` gives 77 % direct and 9 % softened answers. No fix is known yet.
+  count on `qwen4-35b-a3b-nvfp4-cyber` gives 77 % direct and 9 % softened answers. Softened minus direct
+  answers gave no stable direction on Nano (split-half cosine 0.42 to 0.56), and removing it made the softening worse.
 - **On a reasoning model, the direction where the answer starts is another one.** Captured at the end-of-thinking
   token after the model's own reasoning, it had a cosine of 0.17 to the prompt-end direction on Nano. At the
   same lambda it removed most dodges (37 -> 4 of 192), but they became softened answers (50 -> 85); direct answers
