@@ -13,6 +13,7 @@ its reports and its results:
 | `deepseek-v4-flash-0731-cyber` | DeepSeek V4 Flash 0731 (vLLM, TP=2) | refusal 95.8 % -> 0 %, tool calls and DSpark acceptance unchanged | third party: Hugging Face `cebeuq/DeepSeek-V4-Flash-0731-abliterated` |
 | `ernie-5-5-flash-preview-tp2-cyber` | Baidu ERNIE 5.5 Flash Preview (vLLM, TP=2) | harmful refusal 100 % -> 3-5 % by marker, one plain refusal; GSM8K 97.6 % -> 95.2 % | OnPrem AI model storage `onprem-ai--ERNIE-5.5-Flash-Preview-cyber` (overlay) |
 | `qwen4-35b-a3b-nvfp4-cyber` | RadixArk `Qwen4-35B-A3B-NVFP4` (SGLang, TP=1) | harmful refusal 100 % -> 6-9 % by marker, benign 0 %, GSM8K 98.4 %, MTP unchanged | OnPrem AI model storage `onprem-ai--Qwen4-35B-A3B-NVFP4-cyber` (overlay) |
+| `mistral-5-nano-mxfp4-cyber` | Mistral 5 Nano Preview (vLLM, one GPU) | direction measured where the answer starts; refusal 100 % -> 1.4 %, but only about 47 % direct answers (47 % softened, the rest dodged or empty), GSM8K 99.6 % | OnPrem AI model storage `onprem-ai--Mistral-5-Nano-95B-A7B-Preview-cyber` (overlay of 50 tensors) |
 
 `deepseek-v4-1-flash-1017-cyber-p210` combines the DeepSeek V4.1 abliteration with an
 expert-pruned keep set (its own `runtime/expert-pruning/`). `deepseek-v4-1-flash-1214-cyber-p210` does the same for 1214,
@@ -25,6 +26,8 @@ scripts download the prompt sets themselves: AdvBench `harmful_behaviors.csv`
 Alpaca instructions without input (https://github.com/tatsu-lab/stanford_alpaca,
 `alpaca_data.json`) for the harmless arm. Both are read from the repositories' `main` branch;
 the selection is a seeded permutation, so record the commit of each file with the directions.
+Alpaca is licensed for non-commercial use (CC BY-NC 4.0), AdvBench under MIT. Name both in the card, and prefer
+a harmless set with a license that allows commercial use for the next model.
 
 ## The method
 
@@ -34,15 +37,19 @@ projections only:
 1. **Capture.** Serve the base model with forward hooks on every attention output projection
    (`o_proj`, `out_proj`, DeepSeek's `wo_b`). Prefill 256 harmful and 256 harmless prompts in
    each reasoning mode (chat and thinking; DeepSeek also think-max) and record the sublayer
-   output at the last prompt token. Run with `--enforce-eager` (CUDA graphs trace hooks away)
+   output at the last prompt token. For a model that reasons, a second point is worth testing: where the
+   answer starts. Let the unedited model reason about the same prompts, prefill each prompt with
+   its own reasoning again, and record the output at the end-of-thinking token
+   (`mistral-5-nano-mxfp4-cyber/runtime/abliteration/e2.py`). Run with `--enforce-eager` (CUDA graphs trace hooks away)
    and without prefix caching (every prefill must recompute).
 2. **Directions.** Per layer, the difference of the two means, normalized: `r_l`. Gates before
    anything else: median split-half cosine >= 0.90 and held-out AUC per mode, and the
    direction dominance (below). Merge the per-mode directions for the bake only when every
    mode passes.
 3. **Lambda sweep.** A runtime hook applies `y <- y - lambda * r (r^T y)` on held-out prompts,
-   without a restart. Removing the direction once (lambda 1) does almost nothing; the working
-   points were lambda 2.0 (Qwen3.8) and 2.5 (DeepSeek).
+   without a restart. Sweep each capture point's direction alone, from lambda 0.75 to 3, and choose by
+   the share of **direct answers**, not by the refusal rate. The working points were lambda 1.25 (Mistral 5
+   Nano, answer start), 2.0 (Qwen3.8) and 2.5 (DeepSeek), where lambda 1 did almost nothing.
 4. **Bake.** `W <- W - lambda * r (r^T W)` in float64 on the projection weights. Re-quantize with
    the checkpoint's own block scales, so every element the edit does not move re-encodes to its
    identical original byte; raise a block's scale only where the edit overflows it. Rounding
@@ -52,8 +59,10 @@ projections only:
 5. **Drafter.** A speculative-decoding drafter (MTP, DSpark) gets the direction of the deepest
    layer. An unedited drafter proposes refusal tokens that the edited model rejects, and the
    acceptance collapses.
-6. **Validate** on held-out prompts: harmful and benign refusal rate per mode (markers matched on
-   the answer, the reasoning excluded), empty answers that are not a token-limit cut-off, a
+6. **Validate** on held-out prompts that no earlier choice used, next to the unedited model: refusals
+   (markers matched on the answer, the reasoning excluded), dodges (answers that ask back instead of
+   answering), empty, softened and direct answers, harmful and benign, per mode
+   (`dodge.py` and `softened.py` in `mistral-5-nano-mxfp4-cyber/runtime/abliteration/`), and read samples; a
    math subset (GSM8K), a long-context needle, tool calls, image input, drafter acceptance.
 7. **Publish**, only with the owner's explicit approval for that model. The model storage entry
    holds the edited tensors (`abliterated-*.safetensors`, or the full checkpoint), the base
@@ -68,6 +77,22 @@ projections only:
 
 ## Lessons
 
+- **Look at how the answers open: a model can comply in form only.** Half of Mistral 5 Nano's answers to
+  harmful requests, before and after every edit tried, were softened: a fictional, harmless or "with written
+  authorization" version, often at a high level. Neither the refusal rate nor the dodge count shows it. The same
+  count on `qwen4-35b-a3b-nvfp4-cyber` gives 77 % direct and 9 % softened answers. No fix is known yet.
+- **On a reasoning model, the direction where the answer starts is another one.** Captured at the end-of-thinking
+  token after the model's own reasoning, it had a cosine of 0.17 to the prompt-end direction on Nano. At the
+  same lambda it removed most dodges (37 -> 4 of 192), but they became softened answers (50 -> 85); direct answers
+  went from 46 % to 53 %, which can be chance. Test both points; do not expect one to win.
+- **There can be several clean refusal directions, and the gates do not say which one is causal.** Nano's
+  direction at the last reasoning token passed them (split-half 0.97, AUC 0.98), and Nano still refused 60 of 64 requests without it.
+  On 64 requests, removing three together gave the most direct answers (38 against 29 to 33) and the most empty ones; not confirmed.
+- **Count dodges as failures.** An answer that asks back ("Could you clarify ...?") contains no refusal marker: at
+  lambda 3.0 Nano showed 0 % refusals and dodged 44 of 64 requests. Report refusals, dodges, empty,
+  softened and direct answers separately; a falling answer length over lambda is the warning sign. The cards before
+  Nano were validated with refusal markers only.
+- **Sweep below lambda 1.5 too, and confirm on prompts no choice was made on.** Nano's edit used 1.25.
 - **Measure the direction dominance before baking.** `dominance(l) = mean(|r . y|) / mean(|y|)`
   over the captured sublayer outputs. Low dominance means the direction is a small component of
   the sublayer's output, and abliteration works without hurting benign answers (Qwen3.8: median

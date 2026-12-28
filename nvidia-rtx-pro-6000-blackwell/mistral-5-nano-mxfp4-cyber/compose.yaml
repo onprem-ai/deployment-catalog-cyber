@@ -1,0 +1,101 @@
+# Mistral 5 Nano Cyber: the official mistral-5-nano-mxfp4 card with the refusal direction removed
+# from the attention output projections (attention.wo of the 40 layers and the MTP layer:
+# W - 1.25 r r^T W). The 50 tensors are the OnPrem AI model storage entry
+# onprem-ai--Mistral-5-Nano-95B-A7B-Preview-cyber, mounted at /models/overlay;
+# container-files/ablnano.py, installed by container-files/sitecustomize.py, replaces exactly
+# those tensors by name while vLLM loads Mistral's checkpoint, and stops the start if it replaced
+# any other number (48 target, 2 drafter). Everything else is the official card's.
+services:
+  inference:
+    # Our image, built from the official card's runtime/Dockerfile: the upstream vLLM nightly of 5443de9e, the
+    # commit Mistral's vLLM fork for the Mistral 5 models is based on, with the fork at its
+    # pull request #7 (961a335; SM12x through the Hopper paths: Humming kernels for the MXFP4
+    # experts, Triton kernels for the sparse MQA attention) and the files of four more open
+    # fork pull requests for SM120 (official card, journal/2026-12-20-bring-up-and-tuning.md): #23 (cuteDSL
+    # BF16 router and GDP decay GEMMs), #25 (skinny GEMM plans for SM120), #26 (FLA decode
+    # tile for GDP) and #18 (lets the MTP drafter use an NVFP4 copy of the lm_head; the target
+    # head still verifies every draft token in FP32). Nothing is downloaded at start.
+    image: onpremai/vllm-mistral5:961a335-sm120-pr18-23-25-26@sha256:1cbae49d26fa655397b3d090e351a1b4d69da60e6eed7dcbb202dbaa3a4ba977
+    # The serve command is the model card's and the fork README's for Nano on one GPU
+    # (--tokenizer-mode, --config-format and --load-format mistral, MTP speculative decoding,
+    # the mistral reasoning and tool-call parsers with --enable-auto-tool-choice,
+    # --max-model-len 1048576), with the model path, the served name and the API port, plus:
+    # - --kv-cache-dtype fp8_ds_mla, named outright: FP8, the type the engine picks for this
+    #   model (params.json sets fp8_kv_cache);
+    # - --gpu-memory-utilization, which the deploy replaces with the engine booking's share;
+    # - --enable-prefix-caching written out;
+    # - --kernel-config.linear_backend_per_quant mxfp8=b12x: the MXFP8 linear layers on the
+    #   b12x GEMM instead of FlashInfer's CUTLASS one (fork PR #19's change, as a flag).
+    #   With #23, #25 and #26: one user 117.6 -> 165.6 tok/s (round 1);
+    # - "draft_lm_head_quantization": "nvfp4" (PR #18): one user 165.6 -> 192.3 tok/s,
+    #   16 users +8 % (round 2);
+    # - 2 draft tokens (the publisher's value is 3): 4,154 instead of 3,590 decode tok/s at
+    #   128 coding requests in flight, without queueing (TTFT 0.41 s instead of 18.6 s),
+    #   +6 % at 64 users, about 6 % slower for one user (rounds 4 and 8); 4 was slower
+    #   everywhere (round 3);
+    # - --max-num-seqs 128: the same speed up to 64 users, more throughput at 128 (round 6);
+    #   256 gained nothing (round 7);
+    # - --max-num-batched-tokens stays at the default 8192: 4096 was worse at 64 users
+    #   (round 5).
+    # - --api-server-count 4: four front-end processes. With one, 192 requests in flight kept
+    #   it too busy to answer the node's health check, and the node restarted the engine.
+    # No --moe-backend: with #7 the engine picks Humming for the MXFP4 experts on SM120.
+    entrypoint: [bash, -c]
+    command:
+      - |-
+        exec vllm serve /models/model \
+          --served-model-name mistral-5-nano-cyber \
+          --host 0.0.0.0 --port 8080 \
+          --tokenizer-mode mistral \
+          --config-format mistral \
+          --load-format mistral \
+          --gpu-memory-utilization 0.9205 \
+          --max-model-len 1048576 \
+          --kv-cache-dtype fp8_ds_mla \
+          --tool-call-parser mistral \
+          --reasoning-parser mistral \
+          --enable-auto-tool-choice \
+          --enable-prefix-caching \
+          --max-num-seqs 128 \
+          --api-server-count 4 \
+          --kernel-config.linear_backend_per_quant '{"mxfp8": "b12x"}' \
+          --speculative-config '{"method":"mtp","num_speculative_tokens":2,"draft_lm_head_quantization":"nvfp4"}'
+    environment:
+      PYTHONPATH: "/opt/profile-files"
+      ABL_OVERLAY: "/models/overlay/abliterated-wo.safetensors"
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - model:/models/model:ro
+      - overlay:/models/overlay:ro
+      - ./container-files:/opt/profile-files:ro
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://127.0.0.1:8080/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 240
+      start_period: 3600s
+    # Set by the rules of the platform guide "Measuring CPU and host memory" from the
+    # benchmarks (official card, journal/2026-12-20-bring-up-and-tuning.md, "CPU and host memory"):
+    # 1.63 cores median, 2.89 highest, 9.32 GiB host memory at the peak.
+    deploy:
+      resources:
+        reservations:
+          cpus: "2"
+          memory: 10G
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+        limits:
+          cpus: "5"
+          memory: 12G
+
+volumes:
+  model:
+    x-ai-deploy:
+      weights: main
+  overlay:
+    x-ai-deploy:
+      weights: overlay
